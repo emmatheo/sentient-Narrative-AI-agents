@@ -1,5 +1,8 @@
 import streamlit as st
 import requests
+import os   
+
+
 
 # 🔑 Your API key
 API_KEY = os.getenv("FIREWORKS_API_KEY")
@@ -65,4 +68,5 @@ if prompt := st.chat_input("Type your question here..."):
             st.markdown(reply)
     else:
         st.error(f"API Error {response.status_code}: {response.text}")
+
 
