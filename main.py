@@ -3,14 +3,13 @@ import requests
 import os   
 
 
-
 # 🔑 Your API key
 API_KEY = os.getenv("FIREWORKS_API_KEY")
 API_URL = "https://api.fireworks.ai/inference/v1/chat/completions"
 MODEL = "accounts/fireworks/models/llama-v3p1-8b-instruct"  # public model for now
 
 # Page setup
-st.set_page_config(page_title="Sentient Chatbot", page_icon="🤖", layout="wide")
+st.set_page_config(page_title="Sentient Chatbot by timmyy", page_icon="🤖", layout="wide")
 
 # Sidebar branding
 with st.sidebar:
@@ -68,5 +67,6 @@ if prompt := st.chat_input("Type your question here..."):
             st.markdown(reply)
     else:
         st.error(f"API Error {response.status_code}: {response.text}")
+
 
 
